@@ -1,0 +1,56 @@
+{
+  "info": {
+    "name": "Contact Center \u2013 Increment 1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Mona Ahmad\",\n  \"phone\": \"+970599000000\",\n  \"email\": \"mona@example.com\",\n  \"notes\": \"New customer\"\n}"
+        },
+        "url": "http://localhost:8081/api/v1/customers"
+      }
+    },
+    {
+      "name": "List Customers",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/v1/customers"
+      }
+    },
+    {
+      "name": "Create Agent",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Ahmad Saleh\",\n  \"email\": \"ahmad@example.com\",\n  \"extension\": \"2001\",\n  \"role\": \"AGENT\",\n  \"status\": \"AVAILABLE\"\n}"
+        },
+        "url": "http://localhost:8082/api/v1/agents"
+      }
+    },
+    {
+      "name": "List Agents",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8082/api/v1/agents"
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+
+server:
+  port: ${SERVER_PORT:8083}
+
+spring:
+  config:
+    import: optional:configserver:http://config-server:8888
+  application:
+    name: call-management-service
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:mysql}:3306/${DB_NAME:call_management_db}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:rootpassword}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  services:
+    customer:
+      base-url: ${CUSTOMER_SERVICE_URL:http://customer-service}
+    agent:
+      base-url: ${AGENT_SERVICE_URL:http://agent-service}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discovery-server:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true

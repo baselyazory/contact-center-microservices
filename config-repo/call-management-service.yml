@@ -1,0 +1,28 @@
+﻿server:
+  port: 8083
+
+spring:
+  application:
+    name: call-management-service
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  services:
+    customer:
+      base-url: http://customer-service
+    agent:
+      base-url: http://agent-service
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discovery-server:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true

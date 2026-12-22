@@ -1,0 +1,35 @@
+﻿server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+      routes:
+        - id: customer-service
+          uri: lb://CUSTOMER-SERVICE
+          predicates:
+            - Path=/api/v1/customers/**
+
+        - id: agent-service
+          uri: lb://AGENT-SERVICE
+          predicates:
+            - Path=/api/v1/agents/**
+
+        - id: call-management-service
+          uri: lb://CALL-MANAGEMENT-SERVICE
+          predicates:
+            - Path=/api/v1/calls/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discovery-server:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true

@@ -1,0 +1,41 @@
+target/
+.idea/
+.vscode/
+*.iml
+.env
+.env.*
+!.env.example
+*.backup-*
+*-backup*/
+*-backups/
+
+# Local database backups
+backups/
+
+# Additional GitHub publishing protection
+**/target/
+**/build/
+**/.idea/
+**/.vscode/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Backup files and directories
+**/backups/
+**/*-backup/
+**/*-backup*/
+**/*-backups/
+**/*.bak
+**/*.backup
+**/*.backup-*
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+
